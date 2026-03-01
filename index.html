@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedido Especial</title>
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffe6f0;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #sim {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #nao {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Quer namorar comigo?</h1>
+    <button id="sim" onclick="aceitou()">SIM</button>
+    <button id="nao" onmouseover="fugir()">NÃO</button>
+</div>
+
+<script>
+    function fugir() {
+        const botaoNao = document.getElementById("nao");
+
+        const larguraJanela = window.innerWidth;
+        const alturaJanela = window.innerHeight;
+
+        const novaPosicaoX = Math.random() * (larguraJanela - 100);
+        const novaPosicaoY = Math.random() * (alturaJanela - 50);
+
+        botaoNao.style.left = novaPosicaoX + "px";
+        botaoNao.style.top = novaPosicaoY + "px";
+    }
+
+    function aceitou() {
+        document.body.innerHTML = `
+            <div style="
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: #ffe6f0;
+                font-family: Arial;
+                text-align: center;
+            ">
+                <h1>Você fez uma ótima escolha ❤️🥰</h1>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
